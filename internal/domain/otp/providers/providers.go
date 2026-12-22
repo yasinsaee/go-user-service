@@ -2,6 +2,7 @@ package providers
 
 import (
 	"strconv"
+	"time"
 
 	"github.com/yasinsaee/go-user-service/internal/app/config"
 	"github.com/yasinsaee/go-user-service/internal/domain/otp"
@@ -22,18 +23,33 @@ func NewOTPProvider() otp.OTPProvider {
 	case "SMSIR":
 		apiKey := config.GetEnv("SMSIR_API_KEY", "")
 		senderStr := config.GetEnv("SMSIR_SENDER", "")
-		message := config.GetEnv(
-			"SMSIR_MESSAGE",
-			"به یوزر سرویس خوش اومدی! 🌿\nخوشحالیم که کنار مایی.\nکد تایید ورود شما: {{code}}\nاین کد رو در اختیار دیگران قرار نده.",
-		)
-
+		message := config.GetEnv("SMSIR_MESSAGE", "")
 		sender, err := strconv.Atoi(senderStr)
 		if err != nil {
 			return nil
 		}
-
 		return NewSMSProviderSmsIR(apiKey, sender, message)
+
+	case "MELIPAYAMAK":
+		username := config.GetEnv("MELIPAYAMAK_USERNAME", "")
+		password := config.GetEnv("MELIPAYAMAK_PASSWORD", "")
+		timeout := config.GetEnv("MELIPAYAMAK_TIMEOUT", "20s")
+
+		return NewSMSProviderMelipayamak(
+			username,
+			password,
+			"",
+			parseDuration(timeout),
+		)
 	}
 
 	return nil
+}
+
+func parseDuration(value string) time.Duration {
+	duration, err := time.ParseDuration(value)
+	if err != nil {
+		return 20 * time.Second
+	}
+	return duration
 }
