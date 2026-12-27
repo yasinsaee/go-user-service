@@ -1,5 +1,5 @@
 # ===== Build Stage =====
-FROM golang:1.24 AS builder
+FROM golang:1.26.8 AS builder
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=mod -o server ./cmd
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 1 -mod=readonly -o server ./cmd
 
 # ===== Runtime Stage =====
 FROM alpine:latest

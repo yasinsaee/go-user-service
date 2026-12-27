@@ -1,0 +1,6 @@
+.git
+.gitmodules
+cmd/.env
+.env
+keys/
+*.log

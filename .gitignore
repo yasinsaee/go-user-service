@@ -2,3 +2,14 @@
 *.key
 vendor
 *.pem
+# Local environment and secrets
+/.env
+/.env.backup.*
+
+# Local environment and secrets
+/.env
+/.env.backup.*
+
+# Local environment and secrets
+/.env
+/.env.backup.*
