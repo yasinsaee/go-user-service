@@ -38,7 +38,7 @@ func NewOTPProvider() otp.OTPProvider {
 		return NewSMSProviderMelipayamak(
 			username,
 			password,
-			"",
+			0,
 			parseDuration(timeout),
 		)
 	}
